@@ -37,9 +37,13 @@ export function useHandleForm({ handleForm }){
     e.preventDefault();
 
     const newForm = new FormData(e.currentTarget)
+    const title = newForm.get('title')
+    const description = newForm.get('description')
+    if (!title || !description) return
+
     const newData = {
-      title: newForm.get('title'),
-      description: newForm.get('description'),
+      title,
+      description,
       technologies,
       features,
       urlDemo: newForm.get('urlDemo'),
